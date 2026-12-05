@@ -1,7 +1,7 @@
 # 학교 업무용 Claude 스킬 모음 (school-ai-skills)
 
 AI가 쓴 학교 문서를 **결재 전에 검증**하고, 회의 기록을 **조치 가능한 형태로 정리**하고, 학교 소식·보고서·수업 자료를 **빠르게 만드는** Claude 스킬 모음입니다.
-코딩 없이 프롬프트(SKILL.md)만으로 동작하며, 현직 초등학교 교사가 실제 교무 업무에 쓰면서 다듬었습니다.
+대부분 코딩 없이 프롬프트(SKILL.md)만으로 동작하며(`elementary-math-worksheet`만 파이썬 도구 포함), 현직 초등학교 교사가 실제 교무 업무에 쓰면서 다듬었습니다.
 
 ## 왜 만들었나
 
@@ -36,6 +36,7 @@ AI가 쓴 학교 문서를 **결재 전에 검증**하고, 회의 기록을 **�
 |---|---|---|
 | [ai-image-prompt-studio](skills/ai-image-prompt-studio/SKILL.md) | 이미지 생성 AI용 프롬프트 설계(스티커 시트·화풍 변환·수업용 포스터·카드뉴스 배경) | 수업 자료·학급 굿즈 이미지 |
 | [app-build-flow](skills/app-build-flow/SKILL.md) | 학급·수업용 작은 웹 도구를 범위→화면→데이터→구현→테스트→출시→README 8단계로 | "학급용 간단한 앱 만들어 줘" |
+| [elementary-math-worksheet](skills/elementary-math-worksheet/SKILL.md) | 교재 사진·단원으로 개념 설명서·수준별 시험지·모의고사를 A4 PDF로. 정답은 코드로 다시 계산(assert), 조사 자동 교정, 도형 그림 검산. [견본 PDF](skills/elementary-math-worksheet/output/견본_분수와넓이.pdf) | 단원평가·심화 문제 만들기 (Python·Chrome 필요) |
 | [compact-first](skills/compact-first/SKILL.md) | 긴 대화를 이어서 할 때 본 작업 전에 현재 상태를 5줄로 정리·확인 | "아까 하던 거 이어서" |
 
 ## 사용 방법
