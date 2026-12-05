@@ -1,0 +1,7 @@
+{"out":"out.mp4","size":[1920,1080],"fps":30,"font":"fonts/BMDOHYEON_ttf.ttf","music":"song.mp3","music_start":0,"bpm":120,
+"kicker":"moving postcards from","title":"가을 운동회","sub":"2026. 10. 10.",
+"clips":{"a":["a.mp4",0],"b":["b.mp4",0],"c":["c.mp4",0],"d":["d.mp4",0],"e":["e.mp4",0],"f":["f.mp4",0]},
+"thumb":{"strips":["a","b","c","d"],"hero":"e"},
+"segments":[{"type":"strips","beats":4,"clips":["a","b","c","d","e"]},{"type":"title","beats":4,"type_beats":1,"clips":["f","a"]},
+{"type":"cut","beats":2,"clip":"a","flash":true},{"type":"grid","beats":4,"cols":3,"rows":2,"clips":["a","b","c","d","e","f"]},
+{"type":"circles","beats":2,"clips":["a","b","c"]},{"type":"diag","beats":2,"clips":["a","b"]},{"type":"slow","beats":2,"clip":"c"},{"type":"end","beats":2,"clip":"d"}]}

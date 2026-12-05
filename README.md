@@ -1,7 +1,7 @@
 # 학교 업무용 Claude 스킬 모음 (school-ai-skills)
 
 AI가 쓴 학교 문서를 **결재 전에 검증**하고, 회의 기록을 **조치 가능한 형태로 정리**하고, 학교 소식·보고서·수업 자료를 **빠르게 만드는** Claude 스킬 모음입니다.
-대부분 코딩 없이 프롬프트(SKILL.md)만으로 동작하며(`elementary-math-worksheet`만 파이썬 도구 포함), 현직 초등학교 교사가 실제 교무 업무에 쓰면서 다듬었습니다.
+대부분 코딩 없이 프롬프트(SKILL.md)만으로 동작하며(`elementary-math-worksheet`와 영상 스킬 2종은 파이썬 도구 포함), 현직 초등학교 교사가 실제 교무 업무에 쓰면서 다듬었습니다.
 
 ## 왜 만들었나
 
@@ -38,6 +38,13 @@ AI가 쓴 학교 문서를 **결재 전에 검증**하고, 회의 기록을 **�
 | [app-build-flow](skills/app-build-flow/SKILL.md) | 학급·수업용 작은 웹 도구를 범위→화면→데이터→구현→테스트→출시→README 8단계로 | "학급용 간단한 앱 만들어 줘" |
 | [elementary-math-worksheet](skills/elementary-math-worksheet/SKILL.md) | 교재 사진·단원으로 개념 설명서·수준별 시험지·모의고사를 A4 PDF로. 정답은 코드로 다시 계산(assert), 조사 자동 교정, 도형 그림 검산. [견본 PDF](skills/elementary-math-worksheet/output/견본_분수와넓이.pdf) | 단원평가·심화 문제 만들기 (Python·Chrome 필요) |
 | [compact-first](skills/compact-first/SKILL.md) | 긴 대화를 이어서 할 때 본 작업 전에 현재 상태를 5줄로 정리·확인 | "아까 하던 거 이어서" |
+
+### 학교 영상
+| 스킬 | 하는 일 | 이럴 때 |
+|---|---|---|
+| [school-video-rules](skills/school-video-rules/SKILL.md) | 학교 영상 공통 규칙: 화면 방향, 학교 이름 표기 통일, 토큰을 아끼는 확인 방법(격자 이미지·소리 수치), 넘기기 전 점검표, 초상권 확인 | 어떤 학교 영상이든 먼저 |
+| [event-highlight-video](skills/event-highlight-video/SKILL.md) | 행사 사진·영상 zip → 예능 스타일 하이라이트 영상. 자막·챕터 카드·스티커·얼굴 돋보기·분할 화면·박자 컷·합성 BGM·세로판·썸네일·.srt | 캠프·체험학습·운동회 기념 영상 (Windows·Python·ffmpeg 필요) |
+| [moving-postcards-reel](skills/moving-postcards-reel/SKILL.md) | 자막을 줄이고 띠 콜라주·큰 제목·박자 격자 컷·필름 색감으로 보여 주는 시네마틱 릴스 | 감성 있는 15초~1분 릴스·쇼츠 (Python·ffmpeg 필요) |
 
 ## 사용 방법
 

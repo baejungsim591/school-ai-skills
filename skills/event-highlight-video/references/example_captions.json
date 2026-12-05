@@ -1,0 +1,208 @@
+{
+ "title": "2026 ○○초등학교\n1박 2일 현장체험학습",
+ "subtitle": "2026. 5. 14. ~ 5. 15.  |  ○○ 청소년수련원 · ○○ 과학관  |  ○○초등학교",
+ "ending": "함께해서 행복했던 1박 2일",
+ "ending_sub": "우리의 여행은 계속된다!",
+ "days": [
+  "2026-05-14",
+  "2026-05-15"
+ ],
+ "day_topics": {
+  "2026-05-14": "출발! 수련원 · 팀 빌딩 · 캠프파이어",
+  "2026-05-15": "과학관 체험 · 집으로"
+ },
+ "intro": {
+  "word": "GO GO",
+  "photo": "IMG_0001.HEIC"
+ },
+ "collage": [
+  "IMG_0001.HEIC",
+  "IMG_0005.JPG",
+  "IMG_0012.HEIC",
+  "IMG_0020.JPG",
+  "IMG_0031.HEIC",
+  "IMG_0044.JPG",
+  "IMG_0052.HEIC",
+  "IMG_0060.JPG",
+  "IMG_0071.HEIC",
+  "IMG_0080.JPG",
+  "IMG_0093.HEIC",
+  "IMG_0101.JPG"
+ ],
+ "manual_chapters": true,
+ "chapters": {
+  "IMG_0005.JPG": [
+   "팀 빌딩",
+   "우리 모둠의 힘을 보여 줘!"
+  ],
+  "IMG_0031.HEIC": [
+   "캠프파이어",
+   "잠들기 아까운 첫날 밤"
+  ],
+  "IMG_0060.JPG": [
+   "과학관 체험",
+   "미래의 과학자를 만나 봐요"
+  ],
+  "IMG_0101.JPG": [
+   "마무리",
+   "1박 2일을 마치며"
+  ]
+ },
+ "only": {
+  "2026-05-14": [
+   "IMG_0001.HEIC",
+   "IMG_0003.HEIC",
+   "IMG_0005.JPG",
+   [
+    "IMG_0008.HEIC",
+    "IMG_0009.HEIC"
+   ],
+   "IMG_0012.HEIC",
+   "IMG_0020.JPG",
+   "IMG_0025.MOV",
+   "IMG_0031.HEIC",
+   "IMG_0035.MOV"
+  ],
+  "2026-05-15": [
+   "IMG_0044.JPG",
+   "IMG_0052.HEIC",
+   "IMG_0060.JPG",
+   "IMG_0066.MOV",
+   "IMG_0071.HEIC",
+   "IMG_0080.JPG",
+   "IMG_0093.HEIC",
+   "IMG_0101.JPG"
+  ]
+ },
+ "captions": {
+  "IMG_0001.HEIC": {
+   "text": "드디어 출발! 1박 2일 *체험학습* 시작",
+   "label": "학교 운동장",
+   "fx": "출발~!"
+  },
+  "IMG_0003.HEIC": {
+   "text": "버스 안에서도 *신난* 우리",
+   "big": "두근두근!!"
+  },
+  "IMG_0005.JPG": {
+   "text": "우리 모둠 깃발을 *직접* 그려요",
+   "spot": "auto",
+   "style": "sky"
+  },
+  "IMG_0012.HEIC": {
+   "text": "모둠원이 다 앉으면 승리! *눈치 게임*",
+   "fx": "ㅋㅋㅋ"
+  },
+  "IMG_0020.JPG": {
+   "text": "선생님이랑 *브이* 한 번 더",
+   "frame": true
+  },
+  "IMG_0025.MOV": {
+   "text": "다 같이 외쳐! *파이팅*!",
+   "start": "auto",
+   "sec": 4
+  },
+  "IMG_0031.HEIC": {
+   "text": "불꽃 앞에서 *소원* 하나씩",
+   "kinetic": {
+    "text": "캠프*파이어*",
+    "mode": "blur"
+   },
+   "trans": "dreamyzoom"
+  },
+  "IMG_0035.MOV": {
+   "label": "모둠 대표 소감",
+   "speech": true,
+   "rec": false,
+   "parts": [
+    [
+     3.0,
+     9.5
+    ]
+   ],
+   "subs": [
+    [
+     3.2,
+     6.0,
+     "오늘 정말 *재밌었어요*"
+    ],
+    [
+     6.0,
+     9.3,
+     "친구들이랑 *더 친해졌어요*"
+    ]
+   ]
+  },
+  "IMG_0044.JPG": {
+   "text": "든든하게 *아침* 먹고 출발",
+   "lower": [
+    "둘째 날 아침",
+    "수련원 식당"
+   ]
+  },
+  "IMG_0052.HEIC": {
+   "text": "과학관 *도착*! 벌써부터 싱글벙글",
+   "label": "○○ 과학관"
+  },
+  "IMG_0060.JPG": {
+   "text": "로봇 팔을 *직접* 움직여 봐요",
+   "spot": "auto"
+  },
+  "IMG_0066.MOV": {
+   "text": "우주 체험관에서 *둥실둥실*",
+   "slowmo": 2,
+   "sec": 3
+  },
+  "IMG_0071.HEIC": {
+   "text": "진지하게 *미래 직업* 탐구 중",
+   "lottie": "thinking"
+  },
+  "IMG_0080.JPG": {
+   "text": "체험관 *인증샷*으로 마무리!",
+   "big": "찰칵!"
+  },
+  "IMG_0093.HEIC": {
+   "text": "돌아오는 버스는 *꿀잠* 타임",
+   "style": "cute"
+  },
+  "IMG_0101.JPG": {
+   "text": "우리 모두 *GO GO*!",
+   "drop": true
+  },
+  "IMG_0008.HEIC": {
+   "text": "세로 사진은 *분할 화면*으로"
+  }
+ },
+ "card_bg": {
+  "2026-05-14": "IMG_0020.JPG",
+  "2026-05-15": "IMG_0052.HEIC",
+  "ending": "IMG_0093.HEIC"
+ },
+ "credit_photos": [
+  "IMG_0020.JPG",
+  "IMG_0080.JPG",
+  "IMG_0101.JPG"
+ ],
+ "credit_sec": 8,
+ "credits": [
+  "# 함께한 친구들",
+  "○○초등학교 5·6학년",
+  "",
+  "# 함께한 선생님",
+  "○○초등학교 선생님들",
+  "",
+  "# 함께한 곳",
+  "○○ 청소년수련원",
+  "○○ 과학관",
+  "",
+  "# 고맙습니다!"
+ ],
+ "bpm": 120,
+ "music": "compose.py",
+ "music_by_chapter": {
+  "팀 빌딩": "pop_rock",
+  "캠프파이어": "acoustic_folk",
+  "과학관 체험": "chiptune",
+  "마무리": "piano_ballad"
+ }
+}

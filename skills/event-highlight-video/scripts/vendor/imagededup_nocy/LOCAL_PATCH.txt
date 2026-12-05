@@ -1,0 +1,4 @@
+로컬 수정(2026-10-15): C++ 확장 빌드 제외, sklearn·cython 검색 지연 import, 기본 검색을 bktree로. 원본: github.com/idealo/imagededup f0534a6, Apache-2.0
+methods/__init__.py: CNN 지연 import(torch 없이 해시 방식만 사용)
+utils/__init__.py: torch 쓰는 models·data_generator 자동 import 제거
+utils/general_utils.py parallelise: num_workers<=1이면 Pool 없이 순차 처리(문서와 달리 항상 Pool을 띄우던 문제, spawn이 호출 스크립트를 다시 실행함)

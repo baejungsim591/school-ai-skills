@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상 피드백</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#f4efe6; --paper:#fffdf8; --ink:#2b2622; --sub:#7a7066; --line:#e3dacb;
+    --accent:#e2574c; --accent-soft:#fde8e5; --ok:#2f8f5b; --ok-soft:#e3f3ea; --tape:#f7e7a6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+       display:flex;flex-direction:column}
+  .hd{font-family:"BM DoHyeon","배달의민족 도현","Malgun Gothic",sans-serif;font-weight:400}
+  header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+  header h1{margin:0;font-size:21px;letter-spacing:-.3px;white-space:nowrap}
+  header h1 span{background:var(--tape);padding:0 6px;transform:rotate(-1deg);display:inline-block}
+  select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:520px}
+  .folder{color:var(--sub);font-size:12.5px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+  .left{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+  .vwrap{background:#111;border-radius:10px;overflow:hidden;display:flex;justify-content:center}
+  video{display:block;width:100%;max-height:62vh;background:#111}
+  .marks{position:relative;height:18px;margin:0 2px}
+  .marks::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line);border-radius:2px}
+  .mk{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--paper);
+      background:var(--accent);cursor:pointer;padding:0}
+  .mk.done{background:var(--ok)}
+  .mk:hover{transform:scale(1.25)}
+  .bar{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:13px}
+  .now{font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px}
+  .keys{margin-left:auto}
+  kbd{font:12px Consolas,monospace;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px}
+  .memo{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .memo-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .chip{font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+  textarea{width:100%;min-height:78px;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:6px 12px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  button:disabled{opacity:.45;cursor:default}
+  .hint{color:var(--sub);font-size:12.5px}
+  aside{border-left:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;min-height:0}
+  .ah{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .ah h2{margin:0 0 6px;font-size:18px}
+  .counts{display:flex;gap:10px;font-size:13px;color:var(--sub)}
+  .counts b{color:var(--ink)}
+  .tabs{display:flex;gap:6px;margin-top:8px}
+  .tabs button{padding:3px 10px;font-size:13px;border-radius:999px}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .list{flex:1;overflow:auto;padding:8px 10px 20px}
+  .empty{color:var(--sub);text-align:center;padding:40px 16px;font-size:14px}
+  .it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff;cursor:pointer;transition:border-color .15s}
+  .it:hover{border-color:#c9bba5}
+  .it.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .it.done{background:var(--ok-soft);border-color:#bfe0cc}
+  .it-top{display:flex;align-items:center;gap:8px}
+  .it .chip{cursor:pointer}
+  .it.done .chip{background:#cdebd9;color:var(--ok)}
+  .st{margin-left:auto;font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:4px}
+  .it.done .st{color:var(--ok);font-weight:700}
+  .tx{margin-top:6px;white-space:pre-wrap;word-break:break-all}
+  .it.done .tx{color:#4c5b52}
+  .note{margin-top:6px;font-size:13px;color:var(--ok);border-top:1px dashed #bfe0cc;padding-top:6px}
+  .vn{font-size:11.5px;color:var(--sub);margin-top:4px}
+  .acts{display:none;gap:6px;margin-top:8px}
+  .it:hover .acts,.it.sel .acts{display:flex}
+  .acts button{padding:2px 8px;font-size:12.5px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;
+         padding:9px 16px;border-radius:999px;font-size:14px;transition:all .25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+  @media (max-width:900px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);min-height:40vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="hd"><span>영상 피드백</span></h1>
+  <select id="sel" aria-label="영상 고르기"></select>
+  <div class="folder" id="folder"></div>
+</header>
+<main>
+  <section class="left">
+    <div class="vwrap"><video id="v" controls preload="metadata"></video></div>
+    <div class="marks" id="marks" aria-label="피드백 위치"></div>
+    <div class="bar">
+      <span class="now" id="now">0:00.0</span><span id="dur"></span>
+      <span class="keys"><kbd>Space</kbd> 재생/멈춤 · <kbd>←</kbd><kbd>→</kbd> 2초 · <kbd>,</kbd><kbd>.</kbd> 한 프레임 · <kbd>M</kbd> 메모</span>
+    </div>
+    <div class="memo">
+      <div class="memo-top">
+        <span class="chip" id="atChip">0:00</span>
+        <span class="hint" id="atHint">이 장면에 메모합니다 — 쓰기 시작하면 영상이 멈춥니다</span>
+      </div>
+      <textarea id="memo" placeholder="예) 자막 '상장 대신 상자' → '상장 대신 풍성한 상'으로"></textarea>
+      <div class="row">
+        <button class="primary" id="save" disabled>저장</button>
+        <span class="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> 저장 · <kbd>Esc</kbd> 영상으로</span>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div class="ah">
+      <h2 class="hd">남긴 피드백</h2>
+      <div class="counts"><span>남은 것 <b id="cTodo">0</b></span><span>반영됨 <b id="cDone">0</b></span></div>
+      <div class="tabs">
+        <button id="tThis" class="on">이 영상</button>
+        <button id="tAll">전체</button>
+        <button id="tTodo">남은 것만</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const v = $("#v"), sel = $("#sel"), memo = $("#memo"), saveBtn = $("#save");
+let items = [], mtime = -1, filter = "this", selected = null, cur = null, lastDone = null;
+
+const fmt = t => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = t - m * 60;
+  return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
+const fmtShort = t => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = Math.floor(t - m * 60);
+  return `${m}:${String(s).padStart(2, "0")}`; };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200); }
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+async function loadVideos(){
+  const d = await api("/api/videos");
+  $("#folder").textContent = d.folder; $("#folder").title = d.folder;
+  const main = d.videos.filter(x => !x.name.startsWith("_")), work = d.videos.filter(x => x.name.startsWith("_"));
+  const opt = x => `<option value="${esc(x.name)}">${esc(x.name)}  (${(x.size/1048576).toFixed(0)}MB)</option>`;
+  sel.innerHTML = main.map(opt).join("") + (work.length ? `<optgroup label="작업용·이전 버전">${work.map(opt).join("")}</optgroup>` : "");
+  const last = localStorage.getItem("fb_video");
+  const pick = d.videos.some(x => x.name === last) ? last : (main[0] || d.videos[0] || {}).name;
+  if (pick) openVideo(pick);
+  else $("#list").innerHTML = `<div class="empty">이 폴더에 영상(mp4·mov·webm)이 없습니다</div>`;
+}
+
+function openVideo(name, seekTo){
+  if (cur === name){ if (seekTo != null) seek(seekTo); return; }
+  cur = name; sel.value = name; localStorage.setItem("fb_video", name);
+  v.src = "/media/" + encodeURIComponent(name);
+  v.addEventListener("loadedmetadata", () => { $("#dur").textContent = " / " + fmt(v.duration);
+    if (seekTo != null) seek(seekTo); drawMarks(); }, {once:true});
+  render();
+}
+function seek(t){ v.pause(); v.currentTime = t; }
+
+sel.addEventListener("change", () => openVideo(sel.value));
+v.addEventListener("timeupdate", tick); v.addEventListener("seeked", tick);
+function tick(){ $("#now").textContent = fmt(v.currentTime); $("#atChip").textContent = fmt(v.currentTime); }
+
+// 메모: 쓰기 시작하면 멈춤, 저장 시 지금 시각과 함께
+memo.addEventListener("focus", () => v.pause());
+memo.addEventListener("input", () => { v.pause(); saveBtn.disabled = !memo.value.trim(); });
+memo.addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); saveMemo(); }
+  if (e.key === "Escape"){ memo.blur(); }
+});
+saveBtn.addEventListener("click", saveMemo);
+async function saveMemo(){
+  const text = memo.value.trim(); if (!text || !cur) return;
+  saveBtn.disabled = true;
+  try{
+    const it = await api("/api/feedback/add", {video:cur, time:v.currentTime, text});
+    memo.value = ""; selected = it.id; toast(`${fmtShort(it.time)} 피드백 저장`);
+    await refresh(true); memo.blur();
+  }catch(e){ toast("저장 실패: " + e.message); saveBtn.disabled = false; }
+}
+
+// 단축키
+document.addEventListener("keydown", e => {
+  if (e.target === memo || e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target === sel) return;
+  if (e.key === " "){ e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (e.key === "ArrowLeft"){ e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - 2); }
+  else if (e.key === "ArrowRight"){ e.preventDefault(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 2); }
+  else if (e.key === ","){ v.pause(); v.currentTime = Math.max(0, v.currentTime - 1/30); }
+  else if (e.key === "."){ v.pause(); v.currentTime += 1/30; }
+  else if (e.key === "m" || e.key === "M"){ e.preventDefault(); memo.focus(); }
+});
+
+// 목록
+for (const [id, f] of [["#tThis","this"],["#tAll","all"],["#tTodo","todo"]])
+  $(id).addEventListener("click", () => { filter = f;
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on")); $(id).classList.add("on"); render(); });
+
+function render(){
+  const mine = items.filter(i => i.video === cur);
+  $("#cTodo").textContent = items.filter(i => !i.done).length;
+  $("#cDone").textContent = items.filter(i => i.done).length;
+  let show = filter === "this" ? mine : filter === "todo" ? items.filter(i => !i.done) : items.slice();
+  show.sort((a, b) => a.video === b.video ? a.time - b.time : a.video.localeCompare(b.video));
+  const list = $("#list");
+  if (!show.length){
+    list.innerHTML = `<div class="empty">${filter === "this" ? "이 영상에 남긴 피드백이 없습니다.<br>영상을 보다가 멈추고 아래 칸에 메모하세요." : "피드백이 없습니다."}</div>`;
+  } else {
+    list.innerHTML = show.map(i => `
+      <div class="it ${i.done ? "done" : ""} ${i.id === selected ? "sel" : ""}" data-id="${i.id}">
+        <div class="it-top">
+          <span class="chip">${esc(i.time_label || fmtShort(i.time))}</span>
+          <span class="st">${i.done ? "✔ 반영됨" : "대기"}</span>
+        </div>
+        <div class="tx">${esc(i.text)}</div>
+        ${i.done && i.done_note ? `<div class="note">${esc(i.done_note)}</div>` : ""}
+        ${i.video !== cur ? `<div class="vn">${esc(i.video)}</div>` : ""}
+        <div class="acts">
+          ${i.done ? `<button data-a="undo">다시 고쳐야 함</button>` : `<button data-a="edit">수정</button><button data-a="del">삭제</button>`}
+        </div>
+      </div>`).join("");
+  }
+  drawMarks();
+}
+
+$("#list").addEventListener("click", async e => {
+  const el = e.target.closest(".it"); if (!el) return;
+  const it = items.find(i => i.id === el.dataset.id); if (!it) return;
+  const a = e.target.dataset.a;
+  if (a === "del"){
+    if (!confirm("이 피드백을 지울까요?\n\n" + it.text)) return;
+    await api("/api/feedback/update", {id:it.id, delete:true}); return refresh(true);
+  }
+  if (a === "edit"){
+    const t = prompt("피드백 고치기", it.text); if (t == null || !t.trim()) return;
+    await api("/api/feedback/update", {id:it.id, text:t}); return refresh(true);
+  }
+  if (a === "undo"){
+    await api("/api/feedback/update", {id:it.id, done:false}); toast("다시 대기로 돌렸습니다"); return refresh(true);
+  }
+  selected = it.id; openVideo(it.video, it.time); render();
+});
+
+function drawMarks(){
+  const box = $("#marks"); const d = v.duration;
+  if (!d || !isFinite(d)){ box.innerHTML = ""; return; }
+  box.innerHTML = items.filter(i => i.video === cur).map(i =>
+    `<button class="mk ${i.done ? "done" : ""}" style="left:${(i.time / d * 100).toFixed(2)}%" title="${esc((i.time_label||"") + " " + i.text)}" data-id="${i.id}"></button>`).join("");
+}
+$("#marks").addEventListener("click", e => {
+  const id = e.target.dataset.id; if (!id) return;
+  const it = items.find(i => i.id === id); selected = id; seek(it.time); render();
+});
+
+// 파일이 바뀌면(Claude가 반영 표시를 하면) 목록을 다시 그림
+async function refresh(force){
+  try{
+    const d = await api("/api/feedback");
+    if (!force && d.mtime === mtime) return;
+    mtime = d.mtime; items = d.items || [];
+    const done = items.filter(i => i.done).length;
+    if (lastDone != null && done > lastDone && !force) toast(`${done - lastDone}개 반영됨 ✔`);
+    lastDone = done;
+    render();
+  }catch(e){ /* 서버가 꺼졌을 때 */ }
+}
+setInterval(refresh, 3000);
+refresh(true).then(loadVideos);
+</script>
+</body>
+</html>
